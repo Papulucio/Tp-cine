@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d17;
+  --panel: #151a2b;
+  --panel-2: #1e2439;
+  --text: #f4f6ff;
+  --muted: #a9b0c9;
+  --accent: #ff5c7a;
+  --gold: #f5c451;
+  --blue: #5bc8ff;
+  --ok: #4ad991;
+  --warn: #ffb454;
+  --danger: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 20% -10%, #222a4a 0, var(--bg) 55%);
+  color: var(--text);
+  font-family: Inter, Segoe UI, system-ui, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.btn.ok {
+  background: var(--ok);
+  color: #06281a;
+}
+
+.btn.gold {
+  background: var(--gold);
+  color: #332600;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #2a3150;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.input {
+  width: 100%;
+  background: #0e1220;
+  color: var(--text);
+  border: 1px solid #333b5c;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #2a3150;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.gold {
+  background: var(--gold);
+  color: #332600;
+}
+
+.badge.blue {
+  background: var(--blue);
+  color: #06263a;
+}
+
+.badge.danger {
+  background: var(--danger);
+  color: #3a0000;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid #2a3150;
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}

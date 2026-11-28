@@ -1,0 +1,38 @@
+<header class="barra">
+  <a class="marca" routerLink="/">
+    <span class="logo">C</span>
+    <span>Cine<span class="punto">.</span></span>
+  </a>
+  <nav>
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Cartelera</a>
+    <a routerLink="/proximamente" routerLinkActive="activo">Próximamente</a>
+    @if (auth.autenticado()) {
+      <a routerLink="/mis-peliculas" routerLinkActive="activo">Mis películas</a>
+      <a routerLink="/perfil" routerLinkActive="activo">Perfil</a>
+    }
+    @if (auth.tienePermiso('validar_qr')) {
+      <a routerLink="/empleado" routerLinkActive="activo">Escáner</a>
+    }
+    @if (auth.tienePermiso('reportes') || auth.tienePermiso('peliculas') || auth.tienePermiso('funciones')) {
+      <a routerLink="/admin" routerLinkActive="activo">Admin</a>
+    }
+  </nav>
+  <div class="usuario">
+    @if (auth.usuario();as u) {
+      <span class="nombre">{{ u.nombre }}</span>
+      <button class="btn ghost" (click)="auth.logout()">Salir</button>
+    } @else {
+      <a class="btn" routerLink="/login">Ingresar</a>
+    }
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<div class="avisos">
+  @for (aviso of avisos(); track aviso.id) {
+    <div class="aviso" [class]="'aviso ' + aviso.tipo" (click)="cerrarAviso(aviso.id)">{{ aviso.mensaje }}</div>
+  }
+</div>

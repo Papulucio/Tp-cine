@@ -1,0 +1,21 @@
+credenciales demo - acceso inmediato (bypass local, no requiere usuarios en Supabase Auth)
+
+Administrador total
+admin@cine.com
+admin1234
+
+Empleado / Boleteria
+empleado@cine.com
+empleado1234
+
+Cliente registrado
+cliente@cine.com
+cliente1234
+
+Admin Reportes
+reportes@cine.com
+reportes1234
+
+El inicio de sesion demo se guarda en localStorage y funciona en el deploy incluso si las tablas de Supabase estan vacias.
+Las credenciales reales de Supabase Auth se validan contra el proyecto configurado en src/environments/environment.ts.
+Nunca usar la service_role key en el frontend.
